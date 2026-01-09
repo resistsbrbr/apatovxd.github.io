@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ApatovXD | Full-stack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Consolas', monospace; }
+        body { background: #0a0a0a; color: #00ff41; min-height: 100vh; overflow-x: hidden; }
+        .matrix-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.03; }
+        .container { max-width: 800px; margin: 0 auto; padding: 30px 20px; }
+        .header { text-align: center; margin-bottom: 40px; border-bottom: 2px solid #00ff41; padding-bottom: 20px; position: relative; }
+        .header::after { content: '▌'; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); background: #0a0a0a; padding: 0 10px; color: #00ff41; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .avatar { width: 140px; height: 140px; border-radius: 50%; border: 3px solid #00ff41; margin: 0 auto 20px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.3); overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .nickname { color: #00ccff; font-family: 'Courier New', monospace; }
+        .tagline { color: #cccccc; margin-bottom: 20px; }
+        .status { display: inline-block; padding: 5px 15px; background: rgba(0, 255, 65, 0.1); border-radius: 20px; border: 1px solid #00ff41; margin-bottom: 30px; }
+        .links { display: flex; flex-direction: column; gap: 15px; margin-bottom: 40px; }
+        .link { display: flex; align-items: center; background: rgba(20, 20, 20, 0.8); border: 1px solid #333; border-radius: 12px; padding: 18px 25px; text-decoration: none; color: white; transition: all 0.3s; }
+        .link:hover { transform: translateY(-3px); border-color: #00ff41; box-shadow: 0 5px 15px rgba(0, 255, 65, 0.2); }
+        .link-icon { font-size: 1.5rem; margin-right: 15px; width: 30px; }
+        .link-text { flex-grow: 1; }
+        .console { background: rgba(0, 0, 0, 0.9); border: 1px solid #00ff41; border-radius: 10px; padding: 20px; margin-bottom: 40px; font-family: 'Courier New'; }
+        .console-output { color: #00ff41; min-height: 100px; white-space: pre-wrap; }
+        #commandInput { width: 100%; background: transparent; border: none; color: #00ff41; font-family: 'Courier New'; margin-top: 10px; outline: none; }
+        .fun-buttons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+        .fun-btn { padding: 10px 20px; background: rgba(0, 102, 255, 0.1); border: 1px solid #0066ff; border-radius: 8px; color: #00ccff; cursor: pointer; }
+        @media (max-width: 600px) { .container { padding: 20px 15px; } h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg" id="matrixBg"></div>
+    <div class="container">
+        <header class="header">
+            <div class="avatar">
+                <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="@ApatovXD">
+            </div>
+            <h1><span class="nickname">@ApatovXD</span></h1>
+            <div class="tagline">Backend & Frontend разработчик | Создаю крутые проекты</div>
+            <div class="status"><i class="fas fa-code"></i> Сейчас пишу код...</div>
+        </header>
+        
+        <div class="links">
+            <a href="https://github.com/ApatovXD" class="link" target="_blank">
+                <div class="link-icon"><i class="fab fa-github"></i></div>
+                <div class="link-text">GitHub - Мои проекты</div>
+            </a>
+            <a href="https://t.me/ApatovXD" class="link" target="_blank">
+                <div class="link-icon"><i class="fab fa-telegram"></i></div>
+                <div class="link-text">Telegram - Связь со мной</div>
+            </a>
+            <a href="https://vk.com/ApatovXD" class="link" target="_blank">
+                <div class="link-icon"><i class="fab fa-vk"></i></div>
+                <div class="link-text">ВКонтакте</div>
+            </a>
+        </div>
+        
+        <div class="console">
+            <div class="console-output" id="consoleOutput">
+$ whoami<br>> apatovxd<br><br>
+$ skills<br>> [JavaScript, Python, React, Node.js]<br><br>
+$ <span id="cursor">_</span>
+            </div>
+            <input type="text" id="commandInput" placeholder="Введите команду (help для справки)">
+        </div>
+        
+        <div class="fun-buttons">
+            <button class="fun-btn" id="matrixBtn">🌀 Matrix-эффект</button>
+            <button class="fun-btn" id="hackBtn">⚡ Симуляция взлома</button>
+            <button class="fun-btn" id="jokeBtn">😄 Шутка для программиста</button>
+        </div>
+        
+        <footer style="text-align:center; margin-top:40px; color:#666;">
+            <p>© 2023 @ApatovXD | Сайт на GitHub Pages</p>
+        </footer>
+    </div>
+
+    <script>
+        // Matrix эффект
+        document.getElementById('matrixBtn').addEventListener('click', function() {
+            const matrixBg = document.getElementById('matrixBg');
+            if (matrixBg.innerHTML) {
+                matrixBg.innerHTML = '';
+                this.textContent = '🌀 Matrix-эффект';
+            } else {
+                this.textContent = '❌ Выключить';
+                const chars = '01';
+                let text = '';
+                for (let i = 0; i < 1000; i++) {
+                    text += chars.charAt(Math.floor(Math.random() * chars.length));
+                    if (i % 100 === 0) text += '<br>';
+                }
+                matrixBg.innerHTML = text;
+            }
+        });
+
+        // Взлом
+        document.getElementById('hackBtn').addEventListener('click', function() {
+            const original = this.textContent;
+            this.textContent = '⚡ Взлом...';
+            const consoleOutput = document.getElementById('consoleOutput');
+            const originalText = consoleOutput.innerHTML;
+            
+            let hackText = '$ hack --system<br>> Взлом начинается...<br>';
+            hackText += '> [##########] 100%<br>> Доступ получен!<br><br>$ ';
+            
+            consoleOutput.innerHTML = hackText + '<span id="cursor">_</span>';
+            
+            setTimeout(() => {
+                consoleOutput.innerHTML = originalText;
+                this.textContent = original;
+            }, 2000);
+        });
+
+        // Шутки
+        const jokes = [
+            "Почему программисты путают Хэллоуин и Рождество? Oct 31 == Dec 25",
+            "Программист звонит в библиотеку: — Здравствуйте, у вас есть книги о женской логике? — Да, но они не проверяются."
+        ];
+        document.getElementById('jokeBtn').addEventListener('click', function() {
+            const joke = jokes[Math.floor(Math.random() * jokes.length)];
+            document.getElementById('consoleOutput').innerHTML = 
+                `$ joke<br>> ${joke}<br><br>$ <span id="cursor">_</span>`;
+        });
+
+        // Консоль
+        const commands = {
+            'help': 'Команды: help, whoami, skills, projects, clear, joke',
+            'whoami': 'Пользователь: apatovxd\nРоль: Full-stack разработчик',
+            'skills': 'JavaScript, Python, React, Node.js, SQL, Git, Docker',
+            'projects': 'Смотрите на GitHub: github.com/ApatovXD',
+            'clear': function() { 
+                document.getElementById('consoleOutput').innerHTML = '$ <span id="cursor">_</span>'; 
+            },
+            'joke': jokes[Math.floor(Math.random() * jokes.length)]
+        };
+
+        document.getElementById('commandInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const cmd = this.value.trim().toLowerCase();
+                this.value = '';
+                const output = document.getElementById('consoleOutput');
+                
+                if (commands[cmd]) {
+                    if (typeof commands[cmd] === 'function') {
+                        commands[cmd]();
+                    } else {
+                        output.innerHTML = `$ ${cmd}<br>> ${commands[cmd]}<br><br>$ <span id="cursor">_</span>`;
+                    }
+                } else if (cmd) {
+                    output.innerHTML += `$ ${cmd}<br>> Команда не найдена<br><br>$ <span id="cursor">_</span>`;
+                }
+            }
+        });
+
+        // Мигающий курсор
+        setInterval(() => {
+            const cursor = document.getElementById('cursor');
+            if (cursor) cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+        }, 500);
+    </script>
+</body>
+</html>
